@@ -9,7 +9,7 @@
                 session_start();
             }
 
-            $usuarioID = $_SESSION['usuario']->id ?? null;
+            $usuarioID = $_SESSION['usuario']->getId() ?? null;
             $id = filter_input(INPUT_POST, 'producto_id', FILTER_VALIDATE_INT);
 
             if (!$id || $id < 1) {

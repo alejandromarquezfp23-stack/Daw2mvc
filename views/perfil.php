@@ -186,7 +186,7 @@
                             <button type="submit" name="filtroidpedido" value="1"
                                 class="btn <?= $filtroActivo === 'id' ? 'btn-dark' : 'btn-outline-dark' ?> rounded-pill px-4"
                                 aria-pressed="<?= $filtroActivo === 'id' ? 'true' : 'false' ?>">
-                                ID
+                                Por defecto
                             </button>
 
                             <button type="submit" name="filtrofechapedido" value="2"
