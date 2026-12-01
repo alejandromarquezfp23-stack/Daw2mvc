@@ -1,4 +1,5 @@
 <?php
+// Relaciona productos e ingredientes e indica la cantidad asociada.
 class producto_ingrediente {
     protected $producto_id;
     protected $ingrediente_id;

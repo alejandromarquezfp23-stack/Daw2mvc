@@ -2,6 +2,7 @@
     require_once __DIR__ . '/../models/favoritos.php';
     require_once __DIR__ . '/../dao/favoritosDAO.php';
 
+    // Anade o elimina favoritos del usuario y comunica el resultado mediante la sesion.
     class FavoritosController {
         // Añade el producto a favoritos si el usuario ha iniciado sesión.
         public function store() {

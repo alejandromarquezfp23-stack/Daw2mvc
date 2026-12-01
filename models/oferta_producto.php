@@ -1,4 +1,5 @@
 <?php
+// Relacion entre una oferta y un producto.
 class oferta_producto {
     protected $oferta_id;
     protected $producto_id;

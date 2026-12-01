@@ -1,3 +1,4 @@
+<!-- Listado del CRUD de camisetas con enlaces para crear y consultar registros. -->
 <h1>Listado de Productos</h1>
 <p><a href="?controller=producto&action=create">Crear producto</a></p>
 

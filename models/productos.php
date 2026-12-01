@@ -1,4 +1,5 @@
 <?php
+// Entidad del catalogo con categoria, descripcion, precio, imagen y estado.
     class productos {
         protected $id;
         protected $categoria_id;

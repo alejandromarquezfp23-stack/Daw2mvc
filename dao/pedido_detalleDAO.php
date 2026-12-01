@@ -1,4 +1,5 @@
 <?php
+// Acceso a las lineas de productos que forman cada pedido.
 require_once __DIR__ . '/../config/DataBase.php';
 require_once __DIR__ . '/../models/pedido_detalle.php';
 

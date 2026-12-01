@@ -1,4 +1,4 @@
-
+<!-- Plantilla principal: incorpora la vista seleccionada y los recursos comunes. -->
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -13,6 +13,7 @@
     <link rel="stylesheet" href="<?= url ?>css/footer.css">
     <link rel="icon" type="image/svg+xml" href="<?= url ?>iconos/LogoClaro.svg">
 
+    <!-- El controlador puede solicitar una hoja de estilos especifica para esta vista. -->
     <?php if (isset($css)) : ?>
         <link rel="stylesheet" href="<?= url ?>css/<?= $css ?>">
     <?php endif; ?>
@@ -25,6 +26,7 @@
 
     <?php include __DIR__ . '/footer.php'; ?>
 
+    <!-- Carga el JavaScript de pagina solo cuando el controlador ha indicado uno. -->
     <?php if (isset($js)) : ?>
         <script src="<?= url ?>js/<?= $js ?>"></script>
     <?php endif; ?>

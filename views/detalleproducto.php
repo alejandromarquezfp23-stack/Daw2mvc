@@ -1,3 +1,4 @@
+<!-- Ficha del producto y formulario para personalizar ingredientes o anadirlo al carrito. -->
 <section class="container py-5 py-lg-5">
     <div class="mb-4 mb-lg-5">
         <h1 class="fs-2 fw-bold">
@@ -27,6 +28,7 @@
             <form id="formProducto" method="POST" action="index.php?controller=productos&amp;action=show&amp;id=<?php echo (int) $productoActivo->getId(); ?>">
                 <input type="hidden" name="producto_id" value="<?php echo (int) $productoActivo->getId(); ?>">
 
+                <!-- Cada ingrediente tiene su propio selector de anadir, quitar o mantener. -->
                 <div class="mt-4">
                     <?php if (empty($ingredientesActivos)) { ?>
                         <p class="fw-semibold">Este producto no tiene extras disponibles.</p>
@@ -112,6 +114,7 @@
                     y retomar todo donde lo dejaste.
                 </p>
 
+                <!-- El boton cambia entre guardar y eliminar segun el estado del favorito. -->
                 <?php if ($esFavorito) { ?>
 
                     <form method="POST" action="index.php?controller=favoritos&action=destroy">

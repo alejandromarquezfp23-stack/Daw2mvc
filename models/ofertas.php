@@ -1,4 +1,5 @@
 <?php
+// Entidad que guarda las reglas y fechas de vigencia de una oferta.
 class ofertas {
     protected $id;
     protected $nombre;

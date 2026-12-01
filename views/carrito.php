@@ -1,3 +1,4 @@
+<!-- Muestra el contenido del carrito, sus importes y las opciones de cupon. -->
 <div class="container-fluid carrito-container">
     <?php if (!empty($mensajeCupon)): ?>
         <div class="alert <?= isset($_SESSION['cupon_codigo']) ? 'alert-success' : 'alert-warning' ?> col-12 col-lg-9 mx-auto" role="status">
@@ -6,6 +7,7 @@
     <?php endif; ?>
 
     <?php if (empty($productosCarrito)): ?>
+        <!-- Cambia las acciones disponibles segun si hay un usuario conectado. -->
         <div class="d-flex flex-column justify-content-center align-items-center text-center">
             <h1 class="fw-semibold">Tu bolsa está vacía.</h1>
             <?php if (isset($_SESSION['usuario'])): ?>
@@ -25,6 +27,7 @@
         </div>
     <?php else: ?>
         <?php
+            // Suma las lineas del carrito para tener el importe antes del descuento.
             $totalCarrito = 0;
             foreach ($productosCarrito as $item) {
                 $cantidad = $item['cantidad'];
@@ -55,6 +58,7 @@
         <hr class="my-5">
 
         <div class="col-12 col-lg-9 mx-auto">
+            <!-- Cada linea incluye las acciones para cambiar su cantidad o eliminarla. -->
             <?php foreach ($productosCarrito as $item):
                 $producto = $item['producto'];
                 $cantidad = $item['cantidad'];

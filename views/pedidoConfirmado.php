@@ -1,3 +1,4 @@
+<!-- Confirmacion de compra; el controlador entrega el identificador del pedido. -->
 <div class="container py-5 text-center">
     <h1 class="fw-semibold mb-3">¡Gracias por tu pedido!</h1>
     <p class="text-secondary mb-2">Tu número de pedido es:</p>

@@ -1,4 +1,5 @@
 <?php
+// Consultas para guardar, buscar y quitar favoritos de los usuarios.
 require_once __DIR__ . '/../config/DataBase.php';
 require_once __DIR__ . '/../models/favoritos.php';
 require_once __DIR__ . '/../models/productos.php';

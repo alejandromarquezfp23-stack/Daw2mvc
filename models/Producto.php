@@ -1,5 +1,6 @@
 <?php
 
+// Define los datos y operaciones comunes que deben tener los tipos de producto.
 abstract class Producto
 {
     const TYPE_CAMISETA = 1;

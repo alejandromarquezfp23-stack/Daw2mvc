@@ -1,3 +1,4 @@
+<!-- Plantilla que envuelve la vista de error con la estructura HTML general. -->
 <!DOCTYPE html>
 <html lang="es">
 <head>

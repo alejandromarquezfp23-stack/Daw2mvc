@@ -1,4 +1,5 @@
 <?php
+// Gestiona la relacion entre ofertas y los productos a los que se aplican.
 require_once __DIR__ . '/../config/DataBase.php';
 require_once __DIR__ . '/../models/oferta_producto.php';
 

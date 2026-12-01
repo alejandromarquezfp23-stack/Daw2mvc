@@ -1,3 +1,4 @@
+<!-- Inicio de la web con productos destacados y contenido promocional. -->
 <div class="container-fluid mt-1 text-white banner">
     <h1 class="text-center fw-bold titulos-h1">Nuestro producto más vendido</h1>
     <h3 class="text-center"><?php echo $productoMasPedido->getNombre() ?></h3>

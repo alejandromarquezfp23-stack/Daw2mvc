@@ -1,4 +1,5 @@
 <?php
+// Consultas de persistencia del tipo Camiseta.
 include_once("config/DataBase.php");
 include_once("models/Camiseta.php");
 

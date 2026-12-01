@@ -1,4 +1,8 @@
+// Coordina las secciones del panel y la ordenacion compartida por sus tablas.
 class AdminVista {
+    static claveUltimaTabla = "admin:ultima-tabla";
+    static prefijoOrden = "admin:orden:";
+
     constructor() {
         this.productos = new Productos();
         this.categorias = new Categorias();
@@ -10,8 +14,75 @@ class AdminVista {
         this.inicializar();
     }
 
+    // Ordena las filas ya creadas usando los valores guardados en sus atributos data.
+    static ordenarFilas(tabla, criterio) {
+        const cuerpo = document.getElementById(tabla);
+        // Traduce el criterio del boton al atributo de cada fila que se debe comparar.
+        const propiedades = {
+            id: "sortId",
+            nombre: "sortNombre",
+            valor: "sortValor"
+        };
+        const propiedad = propiedades[criterio];
+
+        if (!cuerpo || !propiedad) {
+            return;
+        }
+
+        const filas = Array.from(cuerpo.querySelectorAll("tr[data-sort-id]"));
+
+        filas.sort((filaA, filaB) => {
+            const valorA = filaA.dataset[propiedad] ?? "";
+            const valorB = filaB.dataset[propiedad] ?? "";
+
+            if (valorA === "" && valorB === "") {
+                return Number(filaA.dataset.sortId) - Number(filaB.dataset.sortId);
+            }
+            if (valorA === "") {
+                return 1;
+            }
+            if (valorB === "") {
+                return -1;
+            }
+
+            const numeroA = Number(valorA);
+            const numeroB = Number(valorB);
+            // Compara como numero cuando puede; si no, compara texto en orden alfabetico.
+            const sonNumeros = Number.isFinite(numeroA) && Number.isFinite(numeroB);
+            const comparacion = sonNumeros
+                ? numeroA - numeroB
+                : valorA.localeCompare(valorB, "es", { sensitivity: "base" });
+
+            return comparacion || Number(filaA.dataset.sortId) - Number(filaB.dataset.sortId);
+        });
+
+        filas.forEach(fila => cuerpo.append(fila));
+    }
+
+    // Recupera el criterio, actualiza el boton activo y lo aplica a la tabla.
+    static aplicarOrden(tabla) {
+        const clave = `${AdminVista.prefijoOrden}${tabla}`;
+        const grupo = document.querySelector(`[data-sort-group="${tabla}"]`);
+        const botones = grupo ? Array.from(grupo.querySelectorAll("[data-sort-by]")) : [];
+        const guardado = sessionStorage.getItem(clave);
+        const criterio = botones.some(boton => boton.dataset.sortBy === guardado)
+            ? guardado
+            : "id";
+
+        botones.forEach(boton => {
+            const seleccionado = boton.dataset.sortBy === criterio;
+            boton.classList.toggle("btn-dark", seleccionado);
+            boton.classList.toggle("btn-outline-dark", !seleccionado);
+            boton.setAttribute("aria-pressed", String(seleccionado));
+        });
+
+        AdminVista.ordenarFilas(tabla, criterio);
+    }
+
+    // Conecta las secciones, tablas y formularios al cargar el panel.
     inicializar() {
         this.configurarPestanas();
+        this.configurarOrdenacion();
 
         this.productos.cargarProductos();
         this.categorias.cargarCategorias();
@@ -28,34 +99,72 @@ class AdminVista {
         this.usuarios.configurarModalUsuario();
     }
 
+    // Permite cambiar de tabla sin recargar la pagina y recuerda la ultima elegida.
     configurarPestanas() {
         const botones = document.querySelectorAll('[data-table-target]');
         const paneles = document.querySelectorAll('[data-table-panel]');
 
+        const seleccionarTabla = (tablaSeleccionada, guardarPreferencia) => {
+            paneles.forEach(panel => {
+                panel.hidden = panel.id !== `tabla-${tablaSeleccionada}`;
+            });
+
+            botones.forEach(boton => {
+                const seleccionado = boton.dataset.tableTarget === tablaSeleccionada;
+
+                boton.classList.toggle('btn-dark', seleccionado);
+                boton.classList.toggle('btn-outline-dark', !seleccionado);
+                boton.setAttribute('aria-pressed', String(seleccionado));
+            });
+
+            if (guardarPreferencia) {
+                localStorage.setItem(AdminVista.claveUltimaTabla, tablaSeleccionada);
+            }
+        };
+
         botones.forEach(boton => {
             boton.addEventListener('click', () => {
-                const tablaSeleccionada = boton.dataset.tableTarget;
+                seleccionarTabla(boton.dataset.tableTarget, true);
+            });
+        });
 
-                paneles.forEach(panel => {
-                    panel.hidden = panel.id !== `tabla-${tablaSeleccionada}`;
-                });
+        const tablaGuardada = localStorage.getItem(AdminVista.claveUltimaTabla);
+        const tablaExiste = Array.from(botones).some(
+            boton => boton.dataset.tableTarget === tablaGuardada
+        );
+        const tablaInicial = tablaExiste
+            ? tablaGuardada
+            : (botones.length > 0 ? botones[0].dataset.tableTarget : null);
 
-                botones.forEach(item => {
-                    const seleccionado = item === boton;
+        if (tablaInicial) {
+            seleccionarTabla(tablaInicial, false);
+        }
+    }
 
-                    item.classList.toggle('btn-dark', seleccionado);
-                    item.classList.toggle('btn-outline-dark', !seleccionado);
-                    item.setAttribute('aria-pressed', String(seleccionado));
+    // Conecta los botones de orden y guarda su seleccion solo durante esta pestana.
+    configurarOrdenacion() {
+        document.querySelectorAll("[data-sort-group]").forEach(grupo => {
+            const tabla = grupo.dataset.sortGroup;
+            const clave = `${AdminVista.prefijoOrden}${tabla}`;
+
+            grupo.querySelectorAll("[data-sort-by]").forEach(boton => {
+                boton.addEventListener("click", () => {
+                    sessionStorage.setItem(clave, boton.dataset.sortBy);
+                    AdminVista.aplicarOrden(tabla);
                 });
             });
+
+            AdminVista.aplicarOrden(tabla);
         });
     }
 }
 
+// Carga y administra los productos mediante el endpoint JSON correspondiente.
 class Productos {
     constructor() {
     }
 
+    // Pide los productos a la API y construye sus filas y botones de accion.
     cargarProductos() {
         fetch("index.php?controller=admin&action=apiProducto")
         .then(respuesta => respuesta.json())
@@ -66,6 +175,9 @@ class Productos {
 
             this.productos.forEach(producto => {
                 const tr = document.createElement("tr");
+                tr.dataset.sortId = producto.id;
+                tr.dataset.sortNombre = producto.nombre ?? "";
+                tr.dataset.sortValor = producto.precio ?? "";
 
                 const productoTd = document.createElement("td");
                 productoTd.className = "fw-semibold";
@@ -90,6 +202,7 @@ class Productos {
                 const modificarBtn = document.createElement("button");
                 modificarBtn.type = "button";
                 modificarBtn.className = "btn btn-sm btn-outline-dark rounded-pill";
+                modificarBtn.classList.add("me-2");
                 modificarBtn.textContent = "Modificar";
 
                 modificarBtn.addEventListener("click", () => {
@@ -135,10 +248,12 @@ class Productos {
                 tr.append(productoTd, categoriaTd, precioTd, estadoTd, accionesTd);
                 tablaProductos.append(tr);
             });
+            AdminVista.aplicarOrden("productos");
         })
         .catch(error => console.error("Error:", error));
     }
 
+    // Usa el mismo formulario para crear productos y modificar uno existente.
     configurarModalProducto() {
         this.modalProducto = new bootstrap.Modal(document.getElementById("modalProducto"));
 
@@ -188,10 +303,12 @@ class Productos {
     }
 }
 
+// Carga categorias y mantiene actualizado el selector usado por los productos.
 class Categorias {
     constructor() {
     }
 
+    // Obtiene las categorias, rellena el selector y crea las filas de la tabla.
     cargarCategorias() {
         fetch("index.php?controller=admin&action=apiCategoria")
         .then(respuesta => respuesta.json())
@@ -217,6 +334,9 @@ class Categorias {
 
             this.categorias.forEach(categoria => {
                 const tr = document.createElement("tr");
+                tr.dataset.sortId = categoria.id;
+                tr.dataset.sortNombre = categoria.nombre ?? "";
+                tr.dataset.sortValor = categoria.descripcion ?? "";
 
                 const categoriaTd = document.createElement("td");
                 categoriaTd.className = "fw-semibold";
@@ -238,6 +358,7 @@ class Categorias {
                 const modificarBtn = document.createElement("button");
                 modificarBtn.type = "button";
                 modificarBtn.className = "btn btn-sm btn-outline-dark rounded-pill";
+                modificarBtn.classList.add("me-2");
                 modificarBtn.textContent = "Modificar";
 
                 modificarBtn.addEventListener("click", () => {
@@ -282,10 +403,12 @@ class Categorias {
 
                 tablaCategorias.append(tr);
             });
+            AdminVista.aplicarOrden("categorias");
         })
         .catch(error => console.error("Error:", error));
     }
 
+    // Prepara el formulario de alta y edicion de categorias.
     configurarModalCategoria() {
         this.modalCategoria = new bootstrap.Modal(document.getElementById("modalCategoria"));
 
@@ -333,10 +456,12 @@ class Categorias {
     }
 }
 
+// Carga y administra los ingredientes disponibles para personalizar productos.
 class Ingredientes {
     constructor() {
     }
 
+    // Obtiene los ingredientes y crea sus filas con acciones de edicion y borrado.
     cargarIngredientes() {
         fetch("index.php?controller=admin&action=apiIngrediente")
         .then(respuesta => respuesta.json())
@@ -348,6 +473,9 @@ class Ingredientes {
 
             this.ingredientes.forEach(ingrediente => {
                 const tr = document.createElement("tr");
+                tr.dataset.sortId = ingrediente.id;
+                tr.dataset.sortNombre = ingrediente.nombre ?? "";
+                tr.dataset.sortValor = ingrediente.precio_extra ?? "";
 
                 const nombreTd = document.createElement("td");
                 nombreTd.className = "fw-semibold";
@@ -369,6 +497,7 @@ class Ingredientes {
                 const modificarBtn = document.createElement("button");
                 modificarBtn.type = "button";
                 modificarBtn.className = "btn btn-sm btn-outline-dark rounded-pill";
+                modificarBtn.classList.add("me-2");
                 modificarBtn.textContent = "Modificar";
 
                 modificarBtn.addEventListener("click", () => {
@@ -410,10 +539,12 @@ class Ingredientes {
 
                 tablaIngredientes.append(tr);
             });
+            AdminVista.aplicarOrden("ingredientes");
         })
         .catch(error => console.error("Error:", error));
     }
 
+    // Prepara el formulario para crear o modificar un ingrediente.
     configurarModalIngrediente() {
         this.modalIngrediente = new bootstrap.Modal(document.getElementById("modalIngrediente"));
 
@@ -459,10 +590,12 @@ class Ingredientes {
     }
 }
 
+// Carga y administra los cupones y promociones del restaurante.
 class Ofertas {
     constructor() {
     }
 
+    // Obtiene las ofertas y muestra sus datos principales en la tabla.
     cargarOfertas() {
         fetch("index.php?controller=admin&action=apiOferta")
         .then(respuesta => respuesta.json())
@@ -474,6 +607,9 @@ class Ofertas {
 
             this.ofertas.forEach(oferta => {
                 const tr = document.createElement("tr");
+                tr.dataset.sortId = oferta.id;
+                tr.dataset.sortNombre = oferta.nombre ?? "";
+                tr.dataset.sortValor = oferta.valor ?? "";
 
                 const nombreTd = document.createElement("td");
                 nombreTd.className = "fw-semibold";
@@ -498,6 +634,7 @@ class Ofertas {
                 const modificarBtn = document.createElement("button");
                 modificarBtn.type = "button";
                 modificarBtn.className = "btn btn-sm btn-outline-dark rounded-pill";
+                modificarBtn.classList.add("me-2");
                 modificarBtn.textContent = "Modificar";
 
                 modificarBtn.addEventListener("click", () => {
@@ -543,10 +680,12 @@ class Ofertas {
 
                 tablaOfertas.append(tr);
             });
+            AdminVista.aplicarOrden("ofertas");
         })
         .catch(error => console.error("Error:", error));
     }
 
+    // Convierte las fechas del formulario y envia el alta o la modificacion a la API.
     configurarModalOferta() {
         this.modalOferta = new bootstrap.Modal(document.getElementById("modalOferta"));
 
@@ -600,10 +739,12 @@ class Ofertas {
     }
 }
 
+// Permite consultar los pedidos y cambiar sus estados desde el panel.
 class Pedidos {
     constructor() {
     }
 
+    // Obtiene los pedidos y prepara el acceso a sus datos de detalle.
     cargarPedidos() {
         fetch("index.php?controller=admin&action=apiPedido")
         .then(respuesta => respuesta.json())
@@ -615,6 +756,9 @@ class Pedidos {
 
             this.pedidos.forEach(pedido => {
                 const tr = document.createElement("tr");
+                tr.dataset.sortId = pedido.id;
+                tr.dataset.sortNombre = pedido.usuario_id ?? "";
+                tr.dataset.sortValor = pedido.total ?? "";
 
                 const pedidoTd = document.createElement("td");
                 pedidoTd.textContent = `#${pedido.id}`;
@@ -661,10 +805,12 @@ class Pedidos {
 
                 tablaPedidos.append(tr);
             });
+            AdminVista.aplicarOrden("pedidos");
         })
         .catch(error => console.error("Error:", error));
     }
 
+    // Envia a la API los nuevos estados del pedido y de su pago.
     configurarModalPedido() {
         this.modalPedido = new bootstrap.Modal(document.getElementById("modalPedido"));
 
@@ -696,10 +842,12 @@ class Pedidos {
     }
 }
 
+// Permite consultar y modificar los datos de las cuentas registradas.
 class Usuarios {
     constructor() {
     }
 
+    // Obtiene los usuarios y crea una fila editable para cada cuenta.
     cargarUsuarios() {
         fetch("index.php?controller=admin&action=apiUsuario")
         .then(respuesta => respuesta.json())
@@ -711,6 +859,9 @@ class Usuarios {
 
             this.usuarios.forEach(usuario => {
                 const tr = document.createElement("tr");
+                tr.dataset.sortId = usuario.id;
+                tr.dataset.sortNombre = usuario.nombre ?? "";
+                tr.dataset.sortValor = usuario.fecha_registro ?? "";
 
                 const nombreTd = document.createElement("td");
                 nombreTd.className = "fw-semibold";
@@ -750,10 +901,12 @@ class Usuarios {
 
                 tablaUsuarios.append(tr);
             });
+            AdminVista.aplicarOrden("usuarios");
         })
         .catch(error => console.error("Error:", error));
     }
 
+    // Envia a la API los cambios realizados en el perfil y rol del usuario.
     configurarModalUsuario() {
         this.modalUsuario = new bootstrap.Modal(document.getElementById("modalUsuario"));
 
@@ -789,4 +942,5 @@ class Usuarios {
     }
 }
 
+// Crea la instancia principal para conectar eventos y cargar los datos del panel.
 new AdminVista();

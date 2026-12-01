@@ -1,4 +1,5 @@
 <?php
+// Operaciones de persistencia de pedidos y consultas para listados e informes.
 require_once __DIR__ . '/../config/DataBase.php';
 require_once __DIR__ . '/../models/pedidos.php';
 
@@ -29,6 +30,7 @@ class pedidosDAO {
         return $pedido ?: null;
     }
 
+    // Usa una lista de ordenes permitidos para formar el ORDER BY de forma controlada.
     public static function selectByUsuarioID($usuarioId, $orden = 'fecha') {
         $ordenSql = [
             'id' => 'id ASC',

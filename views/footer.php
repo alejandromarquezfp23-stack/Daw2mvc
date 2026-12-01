@@ -1,3 +1,4 @@
+<!-- Pie de pagina compartido por los distintos disenos principales. -->
 <footer class="site-footer">
     <div class="footer-container mx-auto">
         <div class="footer-brand d-flex align-items-center gap-2 mb-3">

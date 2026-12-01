@@ -1,4 +1,5 @@
 <?php
+// Operaciones de persistencia para cuentas de usuario y datos enviados a la API.
 require_once __DIR__ . '/../config/DataBase.php';
 require_once __DIR__ . '/../models/usuarios.php';
 
@@ -77,6 +78,7 @@ class usuariosDAO {
         return $resultado;
     }
 
+    // Busca por correo y devuelve tambien el hash para que el controlador verifique la clave.
     public static function selectByEmail($email) {
         $sql = 'SELECT id, nombre, email, password, telefono, direccion, fecha_nacimiento, rol, fecha_registro FROM usuarios WHERE email = ?';
         $conexion = DataBase::connect();

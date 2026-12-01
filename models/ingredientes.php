@@ -1,4 +1,5 @@
 <?php
+// Entidad con los datos de un ingrediente y su posible coste adicional.
 class Ingredientes {
     protected $id;
     protected $nombre;

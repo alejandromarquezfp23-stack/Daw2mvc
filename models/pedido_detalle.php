@@ -1,4 +1,5 @@
 <?php
+// Linea de un pedido: conserva producto, cantidad y precio aplicado en la compra.
 class pedido_detalle {
     protected $id;
     protected $pedido_id;

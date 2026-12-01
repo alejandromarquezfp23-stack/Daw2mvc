@@ -1,3 +1,4 @@
+// registroCorrecto lo define PHP para comunicar el resultado del alta de cuenta.
 if (registroCorrecto === true) {
     Swal.fire({
         title: "¡Registro completado, inicia sesión!",

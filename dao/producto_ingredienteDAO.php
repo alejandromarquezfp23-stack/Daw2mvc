@@ -1,4 +1,5 @@
 <?php
+// Consultas para gestionar los ingredientes asociados a cada producto.
 require_once __DIR__ . '/../config/DataBase.php';
 require_once __DIR__ . '/../models/producto_ingrediente.php';
 

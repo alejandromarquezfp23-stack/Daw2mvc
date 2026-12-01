@@ -1,4 +1,4 @@
-<!-- Este formulario envía la confirmación del pedido al controlador de pedidos. -->
+<!-- Resume el pedido y envia su confirmacion al controlador de pedidos. -->
 <form class="container checkout-container py-4" action="index.php?controller=pedidos&action=store" method="POST">
     <div class="d-flex justify-content-between align-items-center border-bottom pb-3 mb-5">
         <h3 class="fw-semibold mb-0">Finalizar pedido</h3>

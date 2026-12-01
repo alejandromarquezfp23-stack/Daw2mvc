@@ -1,5 +1,6 @@
 <?php
 
+// Especializa el producto base con la talla propia de una camiseta.
 include_once("models/Producto.php");
 
 class Camiseta extends Producto

@@ -1,4 +1,5 @@
 <?php
+// Entidad que representa un pedido, sus importes y sus estados de pago y envio.
 class pedidos {
     protected $id;
     protected $usuario_id;

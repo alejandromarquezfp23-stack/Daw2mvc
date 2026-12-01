@@ -1,4 +1,5 @@
 <?php
+// Entidad que representa una categoria del catalogo y su estado de disponibilidad.
     class categorias {
         protected $id;
         protected $nombre;

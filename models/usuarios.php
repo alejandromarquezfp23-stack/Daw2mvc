@@ -1,4 +1,5 @@
 <?php
+// Datos de cuenta y perfil de un usuario, incluido su rol dentro de la aplicacion.
 class usuarios {
     protected $id;
     protected $nombre;

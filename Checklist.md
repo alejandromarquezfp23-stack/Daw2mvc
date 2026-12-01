@@ -101,12 +101,12 @@
 
 -   [x] Crear el rol de administrador.
 -   [ ] Implementar el inicio de sesión del administrador mediante un
-    endpoint de la API.
+    endpoint de la API. **(HOLA, QUE ALGUIEN ME DIGA SI SE TIENE QUE HACER ESTO POR FAVOR)**
 -   [x] Desarrollar los endpoints de la API utilizando PHP.
 -   [x] Desarrollar el panel exclusivamente con HTML, CSS y JavaScript.
 -   [x] Implementar la comunicación asíncrona entre el panel y el
     backend.
--   [ ] Gestionar la sesión del administrador mediante localStorage o
+-   [x] Gestionar la sesión del administrador mediante localStorage o
     sessionStorage.
 
 ### Gestión de productos
@@ -145,8 +145,8 @@
 -   [x] Crear una clase específica para gestionar las diferentes vistas
     del panel.
 -   [x] Cambiar entre vistas sin recargar la página.
--   [ ] Utilizar localStorage o sessionStorage para almacenar la sesión.
--   [ ] Utilizar storage una segunda vez para otra funcionalidad y
+-   [x] Utilizar localStorage o sessionStorage para almacenar la sesión.
+-   [x] Utilizar storage una segunda vez para otra funcionalidad y
     justificar su uso.
 -   [x] Utilizar fetch o axios para enviar y recibir datos de forma
     asíncrona.

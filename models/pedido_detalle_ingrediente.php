@@ -1,4 +1,5 @@
 <?php
+// Registra el ingrediente y el precio aplicado a una linea concreta del pedido.
 class pedido_detalle_ingrediente {
     protected $id;
     protected $pedido_detalle_id;

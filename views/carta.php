@@ -1,3 +1,4 @@
+<!-- Presenta el catalogo, las categorias disponibles y los controles de ordenacion. -->
 <div class="div-carta">
     <div class="d-flex flex-column flex-md-row justify-content-between mx-0 mx-md-5">
         <h1 class="text-start text-md-center fw-semibold mx-5 mx-md-5 mt-md-3 display-2">
@@ -5,7 +6,9 @@
         </h1>
     </div>
 
+    <!-- Primero muestra accesos directos para filtrar la carta por categoria. -->
     <div class="d-flex flex-wrap flex-md-nowrap justify-content-center mx-0 mx-md-5 mb-md-5 gap-0 gap-md-5">
+        <!-- Crea una seccion por categoria y muestra solo la seleccionada, si existe. -->
         <?php foreach ($categorias as $categoria) { ?>
             <div class="col-6 col-md-auto text-center px-md-0 divCategoria">
                 <a href="index.php?controller=productos&amp;id=<?= urlencode((string) $categoria->getId()) ?>" class="text-decoration-none text-dark">
@@ -67,6 +70,7 @@
                     </button>
 
                     <div class="d-flex divProductos overflow-auto">
+                        <!-- Agrupa los productos dentro de la categoria correspondiente. -->
                         <?php foreach ($productos as $producto) { ?>
                             <?php if ((int) $producto->getCategoriaId() === (int) $categoria->getId()) { ?>
                                 <div class="divProducto mx-3 m-md-3 p-4 rounded-4">

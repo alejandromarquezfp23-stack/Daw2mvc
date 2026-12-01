@@ -1,4 +1,5 @@
 <?php
+// Punto de entrada: resuelve la ruta solicitada y delega la respuesta al controlador.
 include_once("config/parameters.php");
 
 require_once __DIR__ . '/models/usuarios.php';
@@ -7,6 +8,7 @@ if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
 
+// Renderiza una vista de error y detiene el enrutamiento.
 function showError($code, $message)
 {
     http_response_code($code);
@@ -22,6 +24,7 @@ if (!isset($_GET['controller'])) {
     exit;
 }
 
+// El parametro controller determina que archivo y clase se cargan.
 $controllerParam = $_GET['controller'];
 $nombre_controller = $controllerParam . "Controller";
 $controllerFile = "controllers/" . $nombre_controller . ".php";
@@ -38,6 +41,7 @@ if (!class_exists($nombre_controller)) {
 
 $controller = new $nombre_controller();
 
+// Si no llega una accion en la URL, se utiliza la accion predeterminada.
 $action = default_action;
 if (isset($_GET['action']) && $_GET['action'] !== '') {
     $action = $_GET['action'];

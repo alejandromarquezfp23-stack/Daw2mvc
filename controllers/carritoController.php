@@ -4,6 +4,7 @@
     require_once __DIR__ . '/../models/ofertas.php';
     require_once __DIR__ . '/../dao/ofertasDAO.php';
 
+    // Gestiona el carrito guardado en la sesion, las cantidades y los cupones.
     class CarritoController {
         // Prepara los productos, el cupón y los importes para mostrar el carrito.
         public function index() {

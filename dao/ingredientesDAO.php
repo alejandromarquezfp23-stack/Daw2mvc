@@ -1,4 +1,5 @@
 <?php
+// Operaciones de base de datos para los ingredientes del catalogo.
 require_once __DIR__ . '/../config/DataBase.php';
 require_once __DIR__ . '/../models/ingredientes.php';
 

@@ -1,3 +1,4 @@
+<!-- Formulario de inicio de sesion; el controlador comunica aqui su resultado. -->
 <form action="" method="POST" class="container-fluid px-3 px-md-5 py-4 py-md-5">
     <h1 class="fw-semibold text-center text-md-start px-md-5 mx-md-5">Inicia sesión para pagar más rápido.</h1>
 

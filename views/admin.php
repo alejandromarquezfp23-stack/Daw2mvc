@@ -1,3 +1,4 @@
+<!-- Vista del panel; admin.js rellena las tablas y conecta los formularios con la API. -->
 <div class="container py-5">
     <header class="mb-4">
         <h1 class="fw-bold mb-1">Panel de administración</h1>
@@ -33,6 +34,18 @@
             </div>
             <button type="button" id="btnAnadirProducto" class="btn btn-dark rounded-pill px-4">
                 + Añadir producto
+            </button>
+        </div>
+        <div class="d-flex flex-wrap gap-2 filtroBotones mb-3" role="group"
+            aria-label="Criterio de ordenación de productos" data-sort-group="productos">
+            <button type="button" class="btn btn-dark rounded-pill px-4" data-sort-by="id" aria-pressed="true">
+                Por defecto
+            </button>
+            <button type="button" class="btn btn-outline-dark rounded-pill px-4" data-sort-by="nombre" aria-pressed="false">
+                Nombre
+            </button>
+            <button type="button" class="btn btn-outline-dark rounded-pill px-4" data-sort-by="valor" aria-pressed="false">
+                Precio
             </button>
         </div>
 
@@ -162,6 +175,18 @@
                 + Añadir categoría
             </button>
         </div>
+        <div class="d-flex flex-wrap gap-2 filtroBotones mb-3" role="group"
+            aria-label="Criterio de ordenación de categorías" data-sort-group="categorias">
+            <button type="button" class="btn btn-dark rounded-pill px-4" data-sort-by="id" aria-pressed="true">
+                Por defecto
+            </button>
+            <button type="button" class="btn btn-outline-dark rounded-pill px-4" data-sort-by="nombre" aria-pressed="false">
+                Nombre
+            </button>
+            <button type="button" class="btn btn-outline-dark rounded-pill px-4" data-sort-by="valor" aria-pressed="false">
+                Descripción
+            </button>
+        </div>
         <div class="table-responsive border rounded-4">
             <table class="table table-hover align-middle mb-0">
                 <thead class="table-light">
@@ -266,6 +291,18 @@
                 + Añadir ingrediente
             </button>
         </div>
+        <div class="d-flex flex-wrap gap-2 filtroBotones mb-3" role="group"
+            aria-label="Criterio de ordenación de ingredientes" data-sort-group="ingredientes">
+            <button type="button" class="btn btn-dark rounded-pill px-4" data-sort-by="id" aria-pressed="true">
+                Por defecto
+            </button>
+            <button type="button" class="btn btn-outline-dark rounded-pill px-4" data-sort-by="nombre" aria-pressed="false">
+                Nombre
+            </button>
+            <button type="button" class="btn btn-outline-dark rounded-pill px-4" data-sort-by="valor" aria-pressed="false">
+                Precio extra
+            </button>
+        </div>
         <div class="table-responsive border rounded-4">
             <table class="table table-hover align-middle mb-0">
                 <thead class="table-light">
@@ -368,6 +405,18 @@
             <h2 class="h4 fw-bold mb-0">Ofertas</h2>
             <button type="button" id="btnAnadirOferta" class="btn btn-dark rounded-pill px-4">
                 + Añadir oferta
+            </button>
+        </div>
+        <div class="d-flex flex-wrap gap-2 filtroBotones mb-3" role="group"
+            aria-label="Criterio de ordenación de ofertas" data-sort-group="ofertas">
+            <button type="button" class="btn btn-dark rounded-pill px-4" data-sort-by="id" aria-pressed="true">
+                Por defecto
+            </button>
+            <button type="button" class="btn btn-outline-dark rounded-pill px-4" data-sort-by="nombre" aria-pressed="false">
+                Nombre
+            </button>
+            <button type="button" class="btn btn-outline-dark rounded-pill px-4" data-sort-by="valor" aria-pressed="false">
+                Valor
             </button>
         </div>
         <div class="table-responsive border rounded-4">
@@ -512,6 +561,18 @@
         <div class="d-flex justify-content-between align-items-center mb-3">
             <h2 class="h4 fw-bold mb-0">Pedidos</h2>
         </div>
+        <div class="d-flex flex-wrap gap-2 filtroBotones mb-3" role="group"
+            aria-label="Criterio de ordenación de pedidos" data-sort-group="pedidos">
+            <button type="button" class="btn btn-dark rounded-pill px-4" data-sort-by="id" aria-pressed="true">
+                Por defecto
+            </button>
+            <button type="button" class="btn btn-outline-dark rounded-pill px-4" data-sort-by="nombre" aria-pressed="false">
+                Usuario
+            </button>
+            <button type="button" class="btn btn-outline-dark rounded-pill px-4" data-sort-by="valor" aria-pressed="false">
+                Total
+            </button>
+        </div>
         <div class="table-responsive border rounded-4">
             <table class="table table-hover align-middle mb-0">
                 <thead class="table-light">
@@ -652,6 +713,18 @@
     <div id="tabla-usuarios" data-table-panel hidden>
         <div class="d-flex justify-content-between align-items-center mb-3">
             <h2 class="h4 fw-bold mb-0">Usuarios</h2>
+        </div>
+        <div class="d-flex flex-wrap gap-2 filtroBotones mb-3" role="group"
+            aria-label="Criterio de ordenación de usuarios" data-sort-group="usuarios">
+            <button type="button" class="btn btn-dark rounded-pill px-4" data-sort-by="id" aria-pressed="true">
+                Por defecto
+            </button>
+            <button type="button" class="btn btn-outline-dark rounded-pill px-4" data-sort-by="nombre" aria-pressed="false">
+                Nombre
+            </button>
+            <button type="button" class="btn btn-outline-dark rounded-pill px-4" data-sort-by="valor" aria-pressed="false">
+                Registro
+            </button>
         </div>
         <div class="table-responsive border rounded-4">
             <table class="table table-hover align-middle mb-0">

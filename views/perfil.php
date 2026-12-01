@@ -1,8 +1,10 @@
+<!-- Perfil del usuario con formularios de cuenta, favoritos e historial de pedidos. -->
 <div class="padre">
     <div class="py-5 divArriba">
         <div class="d-flex justify-content-between align-items-center">
             <h5 class="fw-semibold">Cuenta</h5>
             <form method="post" action="<?= url ?>index.php?controller=usuario&action=logout">
+                <!-- Solo las cuentas con rol admin ven el acceso al panel. -->
                 <?php
                     if(isset($_SESSION["usuario"]) && $_SESSION["usuario"]->getRol() === 'admin'){
                 ?>
@@ -53,6 +55,7 @@
         </form>
     </div>
 
+    <!-- Se muestra solo la seccion solicitada por el usuario. -->
     <?php if ($gestionar_cuenta): ?>  
         <div class="container py-5">
             <div class="card border-0 rounded-4 p-4 divPerfil">
@@ -163,6 +166,7 @@
         </div>
     <?php endif; ?>
 
+    <!-- El historial incluye cada pedido y las lineas de productos que contiene. -->
     <?php if ($historial_pedidos): ?>
         <div class="d-flex flex-column divMedio mb-5 py-5">
             <?php if (empty($pedidosUsuario)): ?>
@@ -237,6 +241,7 @@
         </div>
     <?php endif; ?>
 
+    <!-- Los favoritos se presentan como tarjetas con acceso al detalle del producto. -->
     <?php if ($ver_favoritos): ?>
         <div class="d-flex flex-column divMedio mb-5 py-5">
             <?php if (empty($favoritosUsuario)): ?>

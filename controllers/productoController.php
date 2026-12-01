@@ -3,6 +3,7 @@
 include_once(__DIR__ . '/../dao/CamisetaDAO.php');
 include_once(__DIR__ . '/../models/Camiseta.php');
 
+// Controlador CRUD de camisetas, independiente del catalogo principal del restaurante.
 class productoController
 {
     // Tallas permitidas para las camisetas de este controlador.

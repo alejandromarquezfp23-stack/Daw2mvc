@@ -26,8 +26,10 @@
     require_once __DIR__ . '/../dao/productosDAO.php';
     require_once __DIR__ . '/../dao/usuariosDAO.php';
 
+    // Protege el panel y ofrece los endpoints JSON que consume admin.js.
     class AdminController {
 
+        // Comprueba el rol antes de mostrar la interfaz de administracion.
         public function index() {
             if (session_status() === PHP_SESSION_NONE) {
                 session_start();
@@ -44,6 +46,7 @@
             require __DIR__ . '/../views/main.php';
         }
 
+        // Endpoint CRUD de productos: cada metodo HTTP representa una operacion.
         public function apiProducto() {
             $metodo = $_SERVER['REQUEST_METHOD'];
 
@@ -91,6 +94,7 @@
             }
         }
 
+        // Endpoint CRUD de categorias para las peticiones del panel.
         public function apiCategoria() {
             $metodo = $_SERVER['REQUEST_METHOD'];
 
@@ -134,6 +138,7 @@
             }
         }
 
+        // Endpoint CRUD de ingredientes para las peticiones del panel.
         public function apiIngrediente() {
             $metodo = $_SERVER['REQUEST_METHOD'];
 
@@ -177,6 +182,7 @@
             }
         }
 
+        // Endpoint CRUD de ofertas para las peticiones del panel.
         public function apiOferta() {
             $metodo = $_SERVER['REQUEST_METHOD'];
 
@@ -228,6 +234,7 @@
             }
         }
 
+        // Devuelve pedidos y permite actualizar sus estados.
         public function apiPedido() {
             $metodo = $_SERVER['REQUEST_METHOD'];
 
@@ -252,6 +259,7 @@
             }
         }
 
+        // Devuelve usuarios y permite actualizar sus datos editables.
         public function apiUsuario() {
             $metodo = $_SERVER['REQUEST_METHOD'];
 

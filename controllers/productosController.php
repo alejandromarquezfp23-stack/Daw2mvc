@@ -8,6 +8,7 @@
     require_once __DIR__ . '/../models/producto_ingrediente.php';
     require_once __DIR__ . '/../dao/producto_ingredienteDAO.php';
 
+    // Gestiona el catalogo publico, el detalle y la personalizacion de productos.
     class ProductosController {
         // Carga el catálogo y aplica la categoría o el orden solicitados.
         public function index() {

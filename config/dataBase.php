@@ -1,5 +1,6 @@
 <?php
 
+// Centraliza la conexion MySQL para que los DAO compartan la misma configuracion.
 class DataBase {
     private const DB_HOST = '127.0.0.1';
     private const DB_USER = 'root';
@@ -7,6 +8,7 @@ class DataBase {
     private const DB_NAME = 'daw2mvc';
     private const DB_PORT = 3308;
 
+    // Abre la conexion y fija UTF-8 para que la base de datos soporte tildes.
     public static function connect(
         $host = self::DB_HOST,
         $user = self::DB_USER,

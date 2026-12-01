@@ -1,3 +1,4 @@
+<!-- Plantilla de pagina que carga la cabecera y el pie del segundo diseno. -->
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -10,6 +11,7 @@
     <link rel="stylesheet" href="<?= url ?>css/footer.css">
     <link rel="icon" type="image/svg+xml" href="<?= url ?>iconos/LogoClaro.svg">
 
+    <!-- Incluye recursos opcionales indicados por el controlador actual. -->
     <?php if (isset($css)) : ?>
         <link rel="stylesheet" href="<?= url ?>css/<?= $css ?>">
     <?php endif; ?>

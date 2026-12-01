@@ -8,6 +8,7 @@
     require_once __DIR__ . '/../models/favoritos.php';
     require_once __DIR__ . '/../dao/favoritosDAO.php';
 
+    // Gestiona el acceso, registro, perfil, historial de pedidos y cierre de sesion.
     class UsuarioController {
         // La ruta principal del controlador muestra el formulario de acceso.
         public function index() {

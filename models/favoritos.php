@@ -1,4 +1,5 @@
 <?php
+// Relaciona un producto con el usuario que lo ha marcado como favorito.
 class favoritos {
     protected $producto_id;
     protected $usuario_id;

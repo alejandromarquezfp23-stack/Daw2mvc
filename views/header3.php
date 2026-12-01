@@ -1,6 +1,8 @@
 <?php
+    // Variante de cabecera utilizada por las paginas con el tercer diseno.
     $cantidadCarrito = 0;
     foreach ($_SESSION['carrito'] ?? [] as $item) {
+        // El indicador del icono muestra unidades, no el numero de lineas distintas.
         $cantidadCarrito += (int) ($item['cantidad'] ?? 0);
     }
 ?>

@@ -1,3 +1,4 @@
+<!-- Formulario sencillo para crear una camiseta desde el CRUD de ejemplo. -->
 <h1>Crear producto</h1>
 <p><a href="?controller=producto">Volver al listado</a></p>
 

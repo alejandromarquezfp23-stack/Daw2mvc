@@ -1,6 +1,8 @@
 <?php
+    // Cabecera compartida que muestra la navegacion y el resumen del carrito.
     $cantidadCarrito = 0;
     foreach ($_SESSION['carrito'] ?? [] as $item) {
+        // El indicador del icono muestra unidades, no el numero de lineas distintas.
         $cantidadCarrito += (int) ($item['cantidad'] ?? 0);
     }
 ?>

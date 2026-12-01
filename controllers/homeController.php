@@ -2,6 +2,7 @@
     require_once __DIR__ . '/../dao/productosDAO.php';
     require_once __DIR__ . '/../dao/categoriasDAO.php';
 
+    // Reune los datos destacados que necesita la pagina de inicio.
     class HomeController {
         // Carga los datos destacados y muestra la página de inicio.
         public function index() {

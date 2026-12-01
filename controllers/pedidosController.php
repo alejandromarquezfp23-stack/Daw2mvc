@@ -12,6 +12,7 @@
     require_once __DIR__ . '/../models/ofertas.php';
     require_once __DIR__ . '/../dao/ofertasDAO.php';
 
+    // Prepara, guarda y confirma pedidos usando los datos del carrito de sesion.
     class PedidosController {
         // La ruta principal del controlador lleva a la preparación del pedido.
         public function index() {

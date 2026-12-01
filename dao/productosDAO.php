@@ -1,4 +1,5 @@
 <?php
+// Consultas de productos, incluyendo listados, ordenaciones y datos para la API.
 require_once __DIR__ . '/../config/DataBase.php';
 require_once __DIR__ . '/../models/productos.php';
 
@@ -81,6 +82,7 @@ require_once __DIR__ . '/../models/productos.php';
             return $resultado;
         }
 
+        // Cuenta unidades de pedidos pagados y no cancelados para elegir el destacado.
         public static function selectMasPedido() {
             $sql = "SELECT p.id, p.categoria_id, p.nombre, p.descripcion, p.precio, p.imagen, p.activo
                 FROM productos p
@@ -101,6 +103,7 @@ require_once __DIR__ . '/../models/productos.php';
             return $resultado ?: null;
         }
 
+        // Devuelve solo productos activos en un orden aleatorio para los destacados.
         public static function selectRandom() {
             $sql = "SELECT * from productos WHERE activo = 1 ORDER BY RAND()";
             $conexion = DataBase::connect();

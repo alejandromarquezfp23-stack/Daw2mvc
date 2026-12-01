@@ -1,3 +1,4 @@
+<!-- Detalle de una camiseta seleccionada en el CRUD de ejemplo. -->
 <h1>Detalle del producto</h1>
 <p><a href="?controller=producto">Volver al listado</a></p>
 

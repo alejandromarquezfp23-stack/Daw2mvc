@@ -1,4 +1,5 @@
 <?php
+// Consultas para crear, modificar y recuperar ofertas promocionales.
 require_once __DIR__ . '/../config/DataBase.php';
 require_once __DIR__ . '/../models/ofertas.php';
 

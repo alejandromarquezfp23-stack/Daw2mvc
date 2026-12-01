@@ -1,3 +1,4 @@
+// loginCorrecto lo define PHP; aqui se muestra el resultado del inicio de sesion.
 if (loginCorrecto === true) {
     Swal.fire({
         title: "¡Login correcto!",

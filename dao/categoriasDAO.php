@@ -1,4 +1,5 @@
 <?php
+// Operaciones de lectura y escritura de categorias en la base de datos.
 require_once __DIR__ . '/../config/DataBase.php';
 require_once __DIR__ . '/../models/categorias.php';
 

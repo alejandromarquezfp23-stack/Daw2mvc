@@ -1,3 +1,4 @@
+<!-- Plantilla de pagina que carga la cabecera y el pie del tercer diseno. -->
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -10,6 +11,7 @@
     <link rel="stylesheet" href="<?= url ?>css/footer.css">
     <link rel="icon" type="image/svg+xml" href="<?= url ?>iconos/LogoClaro.svg">
 
+    <!-- Cada controlador puede anadir estilos propios sin cambiar esta plantilla. -->
     <?php if (isset($css)) : ?>
         <link rel="stylesheet" href="<?= url ?>css/<?= $css ?>">
     <?php endif; ?>
@@ -29,6 +31,7 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
+    <!-- Publica resultados de PHP al script de pagina y despues carga ese script. -->
     <?php if (isset($js)) : ?>
         <script>
             const loginCorrecto = <?= json_encode($loginCorrecto ?? null) ?>;
