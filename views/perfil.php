@@ -8,7 +8,7 @@
                 <?php
                     if(isset($_SESSION["usuario"]) && $_SESSION["usuario"]->getRol() === 'admin'){
                 ?>
-                        <a href="<?= url ?>index.php?controller=admin" class="btn btn-danger rounded-3">
+                        <a href="<?= url ?>index.php?controller=admin" class="btn btn-primary rounded-3">
                             Admin
                         </a>
 
