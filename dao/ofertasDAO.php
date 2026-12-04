@@ -42,6 +42,58 @@ class ofertasDAO {
         return $oferta ?: null;
     }
 
+    public static function selectProductosEnOferta() {
+        $sql = "SELECT p.id, p.nombre, p.descripcion, p.precio, p.imagen, o.nombre AS oferta_nombre, o.valor AS descuento_porcentaje
+            FROM ofertas o
+            INNER JOIN oferta_producto op ON op.oferta_id = o.id
+            INNER JOIN productos p ON p.id = op.producto_id
+            WHERE o.activa = 1
+                AND o.tipo = 'descuento'
+                AND o.codigo IS NULL
+                AND o.fecha_inicio <= NOW()
+                AND (o.fecha_fin IS NULL OR o.fecha_fin >= NOW())
+                AND o.valor > 0
+                AND o.valor <= 100
+                AND p.activo = 1
+            ORDER BY p.id";
+        $conexion = DataBase::connect();
+        $consulta = $conexion->query($sql);
+        $productos = [];
+
+        while ($producto = $consulta->fetch_assoc()) {
+            $productos[] = $producto;
+        }
+
+        $consulta->close();
+        $conexion->close();
+        return $productos;
+    }
+
+    public static function selectDescuentoActivoPorProducto($productoId) {
+        $sql = "SELECT o.valor
+            FROM ofertas o
+            INNER JOIN oferta_producto op ON op.oferta_id = o.id
+            WHERE op.producto_id = ?
+                AND o.activa = 1
+                AND o.tipo = 'descuento'
+                AND o.codigo IS NULL
+                AND o.fecha_inicio <= NOW()
+                AND (o.fecha_fin IS NULL OR o.fecha_fin >= NOW())
+                AND o.valor > 0
+                AND o.valor <= 100
+            ORDER BY o.valor DESC
+            LIMIT 1";
+        $conexion = DataBase::connect();
+        $consulta = $conexion->prepare($sql);
+        $consulta->bind_param('i', $productoId);
+        $consulta->execute();
+        $resultado = $consulta->get_result()->fetch_assoc();
+        $consulta->close();
+        $conexion->close();
+
+        return $resultado ? (float) $resultado['valor'] : null;
+    }
+
     public static function insert(ofertas $oferta) {
         $sql = 'INSERT INTO ofertas (nombre, descripcion, tipo, valor, codigo, fecha_inicio, fecha_fin, activa) VALUES (?, ?, ?, ?, ?, ?, ?, ?)';
         $conexion = DataBase::connect();
@@ -83,12 +135,29 @@ class ofertasDAO {
     }
 
     public static function delete($id) {
-        $sql = 'DELETE FROM ofertas WHERE id = ?';
         $conexion = DataBase::connect();
-        $consulta = $conexion->prepare($sql);
+        $conexion->begin_transaction();
+
+        $consultaRelaciones = $conexion->prepare('DELETE FROM oferta_producto WHERE oferta_id = ?');
+        $consultaRelaciones->bind_param('i', $id);
+        $relacionesEliminadas = $consultaRelaciones->execute();
+        $consultaRelaciones->close();
+
+        if (!$relacionesEliminadas) {
+            $conexion->rollback();
+            $conexion->close();
+            return false;
+        }
+
+        $consulta = $conexion->prepare('DELETE FROM ofertas WHERE id = ?');
         $consulta->bind_param('i', $id);
         $resultado = $consulta->execute();
         $consulta->close();
+        if ($resultado) {
+            $conexion->commit();
+        } else {
+            $conexion->rollback();
+        }
         $conexion->close();
         return $resultado;
     }

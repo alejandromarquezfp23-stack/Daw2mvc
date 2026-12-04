@@ -48,7 +48,7 @@ INSERT INTO `categorias` (`id`, `nombre`, `descripcion`, `activa`, `imagenes`) V
   ('2', 'Platos principales', 'Platos principales de cocina mediterránea con ingredientes seleccionados.', '1', 'imagenes/categorias/platos-principales.webp'),
   ('3', 'Postres', 'Postres artesanales para terminar la experiencia.', '1', 'imagenes/categorias/postres.webp'),
   ('4', 'Bebidas', 'Bebidas refrescantes, cafés y una selección para acompañar la carta.', '1', 'imagenes/categorias/bebidas.webp'),
-  ('6', 'Menús especiales', 'Menús completos pensados para disfrutar de una experiencia gastronómica.', '1', 'imagenes/categorias/menus-especiales.webp');
+  ('6', 'Menús de oferta', 'Menús completos con un 10 % de descuento.', '1', 'imagenes/categorias/menus-especiales.webp');
 
 CREATE TABLE `ingredientes` (
   `id` int NOT NULL AUTO_INCREMENT,
@@ -108,12 +108,13 @@ CREATE TABLE `ofertas` (
   `activa` tinyint(1) NOT NULL DEFAULT '1',
   PRIMARY KEY (`id`),
   UNIQUE KEY `codigo` (`codigo`)
-) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=6 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 INSERT INTO `ofertas` (`id`, `nombre`, `descripcion`, `tipo`, `valor`, `codigo`, `fecha_inicio`, `fecha_fin`, `activa`) VALUES
   ('1', 'Bienvenida Appletito', 'Descuento de bienvenida para nuevos clientes.', 'descuento', '10.00', 'BIENVENIDA10', '2026-11-01 11:58:50', '2027-11-01 11:58:50', '1'),
   ('3', 'Dulce final', 'Descuento en una selección de postres.', 'descuento', '15.00', 'DULCE15', '2026-11-01 11:58:50', '2027-11-01 11:58:50', '1'),
-  ('4', 'Estudiante Appletito', 'Descuento especial para estudiantes con carnet universitario o de instituto.', 'estudiante', '15.00', 'ESTUDIANTE15', '2026-11-01 11:58:50', '2027-11-01 11:58:50', '1');
+  ('4', 'Estudiante Appletito', 'Descuento especial para estudiantes con carnet universitario o de instituto.', 'estudiante', '15.00', 'ESTUDIANTE15', '2026-11-01 11:58:50', '2027-11-01 11:58:50', '1'),
+  ('5', 'Menús de oferta', 'Disfruta de nuestros cuatro menús con un 10 % de descuento.', 'descuento', '10.00', NULL, CURRENT_TIMESTAMP, DATE_ADD(CURRENT_TIMESTAMP, INTERVAL 1 YEAR), '1');
 
 CREATE TABLE `productos` (
   `id` int NOT NULL AUTO_INCREMENT,
@@ -181,7 +182,11 @@ INSERT INTO `oferta_producto` (`oferta_id`, `producto_id`) VALUES
   ('3', '18'),
   ('3', '19'),
   ('4', '24'),
-  ('4', '27');
+  ('4', '27'),
+  ('5', '39'),
+  ('5', '40'),
+  ('5', '41'),
+  ('5', '42');
 
 CREATE TABLE `producto_ingrediente` (
   `producto_id` int NOT NULL,

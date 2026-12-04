@@ -73,10 +73,22 @@
                         <!-- Agrupa los productos dentro de la categoria correspondiente. -->
                         <?php foreach ($productos as $producto) { ?>
                             <?php if ((int) $producto->getCategoriaId() === (int) $categoria->getId()) { ?>
-                                <div class="divProducto mx-3 m-md-3 p-4 rounded-4">
+                                <div class="divProducto mx-3 m-md-3 py-3 pb-5 px-4 rounded-4">
                                     <div class="d-flex justify-content-first">
+                                        <?php $ofertaProducto = $ofertasPorProducto[(int) $producto->getId()] ?? null; ?>
                                         <p class="fw-bold precioString">
-                                            <?= htmlspecialchars((string) $producto->getPrecio()) ?>€
+                                            <?php if ($ofertaProducto !== null) { ?>
+                                                <span class="text-decoration-line-through text-secondary small">
+                                                    <?= number_format((float) $producto->getPrecio(), 2, ',', '.') ?> €
+                                                </span>
+                                                <span class="badge text-bg-danger">
+                                                    -<?= number_format((float) $ofertaProducto['descuento_porcentaje'], 0) ?> %
+                                                </span>
+                                                <br>
+                                                <?= number_format((float) $producto->getPrecio() * (100 - (float) $ofertaProducto['descuento_porcentaje']) / 100, 2, ',', '.') ?> €
+                                            <?php } else { ?>
+                                                <?= htmlspecialchars((string) $producto->getPrecio()) ?>€
+                                            <?php } ?>
                                         </p>
                                     </div>
 
@@ -98,7 +110,7 @@
 
                                     <div class="d-flex justify-content-end pt-2">
                                         <a class="btn btn-primary rounded-3 w-100" href="<?= url ?>index.php?controller=productos&amp;action=show&amp;id=<?= urlencode((string) $producto->getId()) ?>">
-                                            Añadir al carrito
+                                            Ver producto
                                         </a>
                                     </div>
                                 </div>

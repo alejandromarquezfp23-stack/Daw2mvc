@@ -7,6 +7,7 @@
     require_once __DIR__ . '/../dao/ingredientesDAO.php';
     require_once __DIR__ . '/../models/producto_ingrediente.php';
     require_once __DIR__ . '/../dao/producto_ingredienteDAO.php';
+    require_once __DIR__ . '/../dao/ofertasDAO.php';
 
     // Gestiona el catalogo publico, el detalle y la personalizacion de productos.
     class ProductosController {
@@ -46,6 +47,11 @@
                 $productos = productosDAO::selectAll();
             }
 
+            $ofertasPorProducto = [];
+            foreach (ofertasDAO::selectProductosEnOferta() as $productoOferta) {
+                $ofertasPorProducto[(int) $productoOferta['id']] = $productoOferta;
+            }
+
             $titulo = 'Carta de Appletito';
             $view = __DIR__ . '/../views/carta.php';
             $css = 'carta.css';
@@ -72,15 +78,18 @@
                 showError(404, 'No se ha encontrado el producto solicitado.');
             }
 
+            $descuentoOferta = ofertasDAO::selectDescuentoActivoPorProducto($id);
+
             if (!isset($_SESSION['carrito'])) {
                 $_SESSION['carrito'] = [];
             }
 
             $ingredientesActivos = $this->obtenerIngredientesActivos($id);
-            $configuracion = $this->procesarSolicitudDetalle($id, $productoActivo, $ingredientesActivos);
+            $configuracion = $this->procesarSolicitudDetalle($id, $productoActivo, $ingredientesActivos, $descuentoOferta);
 
             $seleccionesIngredientes = $configuracion['selecciones'];
             $precioCentimos = $configuracion['precioCentimos'];
+            $precioOriginalCentimos = $configuracion['precioOriginalCentimos'];
 
             $usuarioID = $_SESSION['usuario']->id ?? null;
             $esFavorito = false;
@@ -127,14 +136,20 @@
         }
 
         // Valida las opciones enviadas, ajusta el precio y prepara la selección.
-        private function procesarSolicitudDetalle(int $id, $productoActivo, array $ingredientesActivos): array {
+        private function procesarSolicitudDetalle(int $id, $productoActivo, array $ingredientesActivos, $descuentoOferta): array {
             $seleccionesIngredientes = [];
-            $precioCentimos = (int) round((float) $productoActivo->getPrecio() * 100);
+            $precioOriginalCentimos = (int) round((float) $productoActivo->getPrecio() * 100);
+            $precioCentimos = $precioOriginalCentimos;
+
+            if ($descuentoOferta !== null) {
+                $precioCentimos = (int) round($precioOriginalCentimos * (100 - (float) $descuentoOferta) / 100);
+            }
 
             if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
                 return [
                     'selecciones' => $seleccionesIngredientes,
-                    'precioCentimos' => $precioCentimos
+                    'precioCentimos' => $precioCentimos,
+                    'precioOriginalCentimos' => $precioOriginalCentimos
                 ];
             }
 
@@ -197,7 +212,8 @@
 
             return [
                 'selecciones' => $seleccionesIngredientes,
-                'precioCentimos' => $precioCentimos
+                'precioCentimos' => $precioCentimos,
+                'precioOriginalCentimos' => $precioOriginalCentimos
             ];
         }
 

@@ -6,6 +6,15 @@
         </h1>
 
         <p class="fs-5 fw-semibold mb-0">
+            <?php if ($descuentoOferta !== null) { ?>
+                <span class="text-decoration-line-through text-secondary small">
+                    Precio normal: <?php echo number_format($precioOriginalCentimos / 100, 2, ',', '.'); ?> €
+                </span>
+                <span class="badge text-bg-danger m-2">
+                    -<?php echo number_format((float) $descuentoOferta, 0); ?> %
+                </span>
+                <br>
+            <?php } ?>
             Desde <?php echo number_format($precioCentimos / 100, 2, ',', '.'); ?> €
         </p>
     </div>
@@ -149,7 +158,7 @@
             <div class="col-12 col-md-3">
                 <button class="btn btn-primary rounded-3 w-100 mt-3"
                     type="submit" name="accion" value="continuar" form="formProducto">
-                    Continuar
+                    Añadir al carrito
                 </button>
             </div>
         </div>

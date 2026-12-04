@@ -33,6 +33,9 @@ Appletito es una práctica de desarrollo web enfocada en:
 
    o bien importalo desde phpMyAdmin.
 
+   Si ya tienes una base de datos y quieres conservar sus datos, ejecuta en su lugar
+   `sql/migration_menus_oferta.sql` para añadir los menús de oferta sin recrear las tablas.
+
 3. Comprueba la configuración de la conexión en `config/DataBase.php`.
 
    Por defecto la app usa:

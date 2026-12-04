@@ -78,7 +78,7 @@
                 <input class="form-check-input" type="checkbox"
                        id="terminos" name="terminos" value="1" required>
                 <label class="form-check-label" for="terminos">
-                    He leído y acepto los  <a href="#">términos y condiciones</a> de Appletito.
+                    He leído y acepto los <a href="<?= url ?>index.php?controller=informacion&amp;action=terminos">términos y condiciones</a> de Appletito.
                 </label>
             </div>
 

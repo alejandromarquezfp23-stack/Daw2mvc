@@ -30,14 +30,14 @@
             <div class="col-6 col-md-3">
                 <h6 class="mb-3">Ayuda</h6>
                 <ul class="list-unstyled p-0 m-0">
-                    <li class="mb-2"><a class="text-decoration-none" href="<?= url ?>index.php?controller=home">Soporte</a></li>
+                    <li class="mb-2"><a class="text-decoration-none" href="<?= url ?>index.php?controller=informacion&amp;action=soporte">Soporte</a></li>
                 </ul>
             </div>
 
             <div class="col-6 col-md-3">
                 <h6 class="mb-3">Información legal</h6>
                 <ul class="list-unstyled p-0 m-0">
-                    <li class="mb-2"><a class="text-decoration-none" href="<?= url ?>index.php?controller=home">Política de privacidad</a></li>
+                    <li class="mb-2"><a class="text-decoration-none" href="<?= url ?>index.php?controller=informacion&amp;action=privacidad">Política de privacidad</a></li>
                 </ul>
             </div>
 
@@ -46,16 +46,18 @@
         <div class="footer-divider"></div>
         <div class="footer-bottom d-flex flex-column flex-sm-row justify-content-between align-items-start align-items-sm-center flex-wrap gap-3">
             <p class="m-0">
-                Copyright © 2026 Appletito Inc.
+                Copyright © 2026 Appletito · Proyecto académico.
                 Reservados todos los derechos.
             </p>
 
             <div class="footer-legal d-flex flex-wrap gap-2 align-items-center">
-                <a class="text-decoration-none" href="<?= url ?>index.php?controller=home">Privacidad</a>
+                <a class="text-decoration-none" href="<?= url ?>index.php?controller=informacion&amp;action=privacidad">Privacidad</a>
                 <span>|</span>
-                <a class="text-decoration-none" href="<?= url ?>index.php?controller=home">Cookies</a>
+                <a class="text-decoration-none" href="<?= url ?>index.php?controller=informacion&amp;action=cookies">Cookies</a>
                 <span>|</span>
-                <a class="text-decoration-none" href="<?= url ?>index.php?controller=home">Avisos legales</a>
+                <a class="text-decoration-none" href="<?= url ?>index.php?controller=informacion&amp;action=legal">Avisos legales</a>
+                <span>|</span>
+                <a class="text-decoration-none" href="<?= url ?>index.php?controller=informacion&amp;action=terminos">Términos y condiciones</a>
             </div>
         </div>
     </div>
