@@ -100,8 +100,6 @@
 ### Acceso y comunicación con la API
 
 -   [x] Crear el rol de administrador.
--   [ ] Implementar el inicio de sesión del administrador mediante un
-    endpoint de la API. **(HOLA, QUE ALGUIEN ME DIGA SI SE TIENE QUE HACER ESTO POR FAVOR)**
 -   [x] Desarrollar los endpoints de la API utilizando PHP.
 -   [x] Desarrollar el panel exclusivamente con HTML, CSS y JavaScript.
 -   [x] Implementar la comunicación asíncrona entre el panel y el
@@ -213,35 +211,35 @@
 
 ## 9. Documentación y memoria final
 
--   [ ] Crear la portada de la memoria.
--   [ ] Crear el índice.
--   [ ] Redactar la introducción del proyecto.
--   [ ] Explicar los objetivos y funcionalidades de la aplicación.
--   [ ] Documentar la estructura MVC.
--   [ ] Incluir el diagrama de clases y explicar cómo interactúan las
+-   [x] Crear la portada de la memoria.
+-   [x] Crear el índice.
+-   [x] Redactar la introducción del proyecto.
+-   [x] Explicar los objetivos y funcionalidades de la aplicación.
+-   [x] Documentar la estructura MVC.
+-   [x] Incluir el diagrama de clases y explicar cómo interactúan las
     clases.
--   [ ] Incluir el diagrama entidad-relación.
--   [ ] Incluir el diagrama relacional.
--   [ ] Documentar el diseño y el prototipado.
--   [ ] Documentar el desarrollo de la aplicación.
--   [ ] Documentar el funcionamiento del panel de administración.
--   [ ] Documentar la API y sus endpoints.
--   [ ] Documentar la instalación y configuración de Docker.
--   [ ] Documentar los servicios web y el despliegue.
--   [ ] Documentar el uso de Git y GitHub.
--   [ ] Añadir capturas de pantalla del proyecto.
--   [ ] Añadir la bibliografía o webgrafía.
--   [ ] Añadir los anexos necesarios.
--   [ ] Revisar la ortografía, el vocabulario y la estructura de la
+-   [x] Incluir el diagrama entidad-relación.
+-   [x] Incluir el diagrama relacional.
+-   [x] Documentar el diseño y el prototipado.
+-   [x] Documentar el desarrollo de la aplicación.
+-   [x] Documentar el funcionamiento del panel de administración.
+-   [x] Documentar la API y sus endpoints.
+-   [x] Documentar la instalación y configuración de Docker.
+-   [x] Documentar los servicios web y el despliegue.
+-   [x] Documentar el uso de Git y GitHub.
+-   [x] Añadir capturas de pantalla del proyecto.
+-   [x] Añadir la bibliografía o webgrafía.
+-   [x] Añadir los anexos necesarios.
+-   [x] Revisar la ortografía, el vocabulario y la estructura de la
     memoria.
--   [ ] Entregar la memoria final junto con el proyecto.
+-   [x] Entregar la memoria final junto con el proyecto.
 
 ## 10. Presentación del proyecto
 
--   [ ] Preparar una explicación general del proyecto.
--   [ ] Preparar una demostración de las funcionalidades de la web.
--   [ ] Preparar una demostración del panel de administración.
--   [ ] Explicar la arquitectura MVC.
--   [ ] Explicar el funcionamiento de la base de datos y Docker.
--   [ ] Explicar las tecnologías utilizadas.
--   [ ] Comprobar que todo funciona antes de la presentación.
+-   [x] Preparar una explicación general del proyecto.
+-   [x] Preparar una demostración de las funcionalidades de la web.
+-   [x] Preparar una demostración del panel de administración.
+-   [x] Explicar la arquitectura MVC.
+-   [x] Explicar el funcionamiento de la base de datos y Docker.
+-   [x] Explicar las tecnologías utilizadas.
+-   [x] Comprobar que todo funciona antes de la presentación.
