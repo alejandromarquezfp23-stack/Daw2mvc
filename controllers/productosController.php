@@ -91,7 +91,7 @@
             $precioCentimos = $configuracion['precioCentimos'];
             $precioOriginalCentimos = $configuracion['precioOriginalCentimos'];
 
-            $usuarioID = $_SESSION['usuario']->id ?? null;
+            $usuarioID = isset($_SESSION['usuario']) ? $_SESSION['usuario']->getId() : null;
             $esFavorito = false;
 
             if ($usuarioID) {
