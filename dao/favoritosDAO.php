@@ -2,7 +2,7 @@
 // Consultas para guardar, buscar y quitar favoritos de los usuarios.
 require_once __DIR__ . '/../config/DataBase.php';
 require_once __DIR__ . '/../models/favoritos.php';
-require_once __DIR__ . '/../models/productos.php';
+require_once __DIR__ . '/productosDAO.php';
 
 class favoritosDAO {
     public static function selectAll() {
@@ -32,19 +32,15 @@ class favoritosDAO {
     }
 
     public static function selectByUsuarioID($usuarioId) {
-        $sql = 'SELECT p.id, p.categoria_id, p.nombre, p.descripcion, p.precio, p.imagen, p.activo
-                FROM favoritos f
-                INNER JOIN productos p ON p.id = f.producto_id
-                WHERE f.usuario_id = ?
-                ORDER BY p.nombre';
+        $sql = 'SELECT p.*, c.nombre AS categoria_nombre FROM favoritos f INNER JOIN productos p ON p.id = f.producto_id LEFT JOIN categorias c ON c.id = p.categoria_id WHERE f.usuario_id = ? ORDER BY p.nombre';
         $conexion = DataBase::connect();
         $consulta = $conexion->prepare($sql);
         $consulta->bind_param('i', $usuarioId);
         $consulta->execute();
         $resultado = $consulta->get_result();
         $productos = [];
-        while ($producto = $resultado->fetch_object('productos')) {
-            $productos[] = $producto;
+        while ($fila = $resultado->fetch_assoc()) {
+            $productos[] = productosDAO::crearDesdeFila($fila);
         }
         $consulta->close();
         $conexion->close();

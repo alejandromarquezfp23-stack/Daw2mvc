@@ -1,6 +1,7 @@
 <?php
     require_once __DIR__ . '/../models/Camiseta.php';
     require_once __DIR__ . '/../models/Producto.php';
+    require_once __DIR__ . '/../models/ProductoCatalogo.php';
     require_once __DIR__ . '/../models/categorias.php';
     require_once __DIR__ . '/../models/favoritos.php';
     require_once __DIR__ . '/../models/ingredientes.php';
@@ -57,7 +58,7 @@
             } else if ($metodo == 'POST') {
                 $datos = json_decode(file_get_contents('php://input'), true);
 
-                $producto = new productos(
+                $producto = new ProductoCatalogo(
                     null,
                     $datos['categoria_id'],
                     $datos['nombre'],
@@ -73,7 +74,7 @@
             } else if ($metodo == 'PUT') {
                 $datos = json_decode(file_get_contents('php://input'), true);
 
-                $producto = new productos(
+                $producto = new ProductoCatalogo(
                     $datos['id'],
                     $datos['categoria_id'],
                     $datos['nombre'],
