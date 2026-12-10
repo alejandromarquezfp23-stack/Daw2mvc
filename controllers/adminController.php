@@ -49,6 +49,14 @@
 
         // Endpoint CRUD de productos: cada metodo HTTP representa una operacion.
         public function apiProducto() {
+            if (session_status() === PHP_SESSION_NONE) {
+                session_start();
+            }
+
+            if (!isset($_SESSION['usuario']) || $_SESSION['usuario']->getRol() !== 'admin') {
+                showError(403, 'No tienes permiso para acceder a esta página.');
+            }
+            
             $metodo = $_SERVER['REQUEST_METHOD'];
 
             if ($metodo == 'GET') {
@@ -97,6 +105,14 @@
 
         // Endpoint CRUD de categorias para las peticiones del panel.
         public function apiCategoria() {
+            if (session_status() === PHP_SESSION_NONE) {
+                session_start();
+            }
+
+            if (!isset($_SESSION['usuario']) || $_SESSION['usuario']->getRol() !== 'admin') {
+                showError(403, 'No tienes permiso para acceder a esta página.');
+            }
+
             $metodo = $_SERVER['REQUEST_METHOD'];
 
             if ($metodo == 'GET') {
@@ -141,6 +157,14 @@
 
         // Endpoint CRUD de ingredientes para las peticiones del panel.
         public function apiIngrediente() {
+            if (session_status() === PHP_SESSION_NONE) {
+                session_start();
+            }
+
+            if (!isset($_SESSION['usuario']) || $_SESSION['usuario']->getRol() !== 'admin') {
+                showError(403, 'No tienes permiso para acceder a esta página.');
+            }
+
             $metodo = $_SERVER['REQUEST_METHOD'];
 
             if ($metodo == 'GET') {
@@ -185,6 +209,14 @@
 
         // Endpoint CRUD de ofertas para las peticiones del panel.
         public function apiOferta() {
+            if (session_status() === PHP_SESSION_NONE) {
+                session_start();
+            }
+
+            if (!isset($_SESSION['usuario']) || $_SESSION['usuario']->getRol() !== 'admin') {
+                showError(403, 'No tienes permiso para acceder a esta página.');
+            }
+
             $metodo = $_SERVER['REQUEST_METHOD'];
 
             if ($metodo == 'GET') {
@@ -237,6 +269,14 @@
 
         // Devuelve pedidos y permite actualizar sus estados.
         public function apiPedido() {
+            if (session_status() === PHP_SESSION_NONE) {
+                session_start();
+            }
+
+            if (!isset($_SESSION['usuario']) || $_SESSION['usuario']->getRol() !== 'admin') {
+                showError(403, 'No tienes permiso para acceder a esta página.');
+            }
+
             $metodo = $_SERVER['REQUEST_METHOD'];
 
             if ($metodo == 'GET') {
@@ -262,6 +302,14 @@
 
         // Devuelve usuarios y permite actualizar sus datos editables.
         public function apiUsuario() {
+            if (session_status() === PHP_SESSION_NONE) {
+                session_start();
+            }
+
+            if (!isset($_SESSION['usuario']) || $_SESSION['usuario']->getRol() !== 'admin') {
+                showError(403, 'No tienes permiso para acceder a esta página.');
+            }
+
             $metodo = $_SERVER['REQUEST_METHOD'];
 
             if ($metodo == 'GET') {
